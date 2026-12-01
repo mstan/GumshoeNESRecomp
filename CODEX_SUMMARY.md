@@ -35,7 +35,6 @@ This document contains only verifiable facts gathered during debugging. It does 
 
 ## Existing Gumshoe Hook Facts Before Instrumentation
 
-- `extras.c` already contained zapper setup and a small `game_info` TCP extension.
 - Before instrumentation:
   - `game_dispatch_override` was effectively unused.
   - `game_ram_read_hook` was effectively unused.

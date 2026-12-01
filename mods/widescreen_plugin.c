@@ -1,26 +1,26 @@
-/* The widescreen mod's trusted plugin: the Mods screen's selection turns it
- * on with its options; the reset callback restores stock presentation first
- * on every launch (runner/include/mod_runtime.h). */
+/* Gumshoe's projection behind the engine's Widescreen mod (cyc_widescreen.h):
+ * the engine owns the package, its Aspect option and the presented width;
+ * this hook turns the game's wide stage rendering on or off and reads the
+ * title's own choices (camera, HUD). */
+#include "cyc_widescreen.h"
 #include "mod_runtime.h"
 #include "gumshoe_ws.h"
 
 #include <stdio.h>
 
-static const char PACKAGE[] = "gumshoe.enhancement.widescreen";
-
-static void reset_widescreen(void) { gumshoe_ws_set_mod_enabled(0); }
-
-static void activate_widescreen(void) {
-    char aspect[32] = "fit", hud[32] = "edges", camera[32] = "edges";
-    nes_mod_option_value(PACKAGE, "widescreen", "aspect", aspect, sizeof aspect);
-    nes_mod_option_value(PACKAGE, "widescreen", "hud", hud, sizeof hud);
-    nes_mod_option_value(PACKAGE, "widescreen", "camera", camera, sizeof camera);
+static void apply_widescreen(void *ctx, bool on, const char *aspect) {
+    (void)ctx;
+    if (!on) { gumshoe_ws_set_mod_enabled(0); return; }
+    char hud[32] = "edges", camera[32] = "edges";
+    nes_mod_option_value(CYC_WIDESCREEN_PACKAGE, CYC_WIDESCREEN_FEATURE, "hud", hud, sizeof hud);
+    nes_mod_option_value(CYC_WIDESCREEN_PACKAGE, CYC_WIDESCREEN_FEATURE, "camera", camera, sizeof camera);
     gumshoe_ws_configure(aspect, hud, camera);
     gumshoe_ws_set_mod_enabled(1);
 }
 
-NES_MOD_CONSTRUCTOR(register_gumshoe_widescreen_plugin) {
-    if (!nes_mod_register_reset_callback(reset_widescreen) ||
-        !nes_mod_register_activation_plugin("gumshoe.widescreen", activate_widescreen))
-        fprintf(stderr, "[Mods] Failed to register the Gumshoe widescreen plugin\n");
+static const CycWidescreen s_widescreen = { apply_widescreen, NULL };
+
+NES_MOD_CONSTRUCTOR(register_gumshoe_widescreen) {
+    if (!cyc_widescreen_register(&s_widescreen))
+        fprintf(stderr, "[Mods] Failed to register the Gumshoe widescreen hook\n");
 }
