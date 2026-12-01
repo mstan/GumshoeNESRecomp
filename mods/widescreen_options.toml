@@ -1,0 +1,26 @@
+# Gumshoe's own choices under the engine's Widescreen mod (nesrecomp.widescreen).
+[[option]]
+feature = "widescreen"
+id = "camera"
+label = "Camera"
+type = "choice"
+default = "edges"
+[[option.choice]]
+value = "edges"
+label = "Stay inside stage edges"
+[[option.choice]]
+value = "centered"
+label = "Keep native view centered"
+
+[[option]]
+feature = "widescreen"
+id = "hud"
+label = "Timer and shots"
+type = "choice"
+default = "edges"
+[[option.choice]]
+value = "edges"
+label = "Screen edge"
+[[option.choice]]
+value = "center"
+label = "Original position"
