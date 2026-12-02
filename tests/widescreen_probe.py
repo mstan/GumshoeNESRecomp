@@ -45,7 +45,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 WIDTHS = {'16:9': 426, '21:9': 560, '32:9': 854}
-PACKAGE = 'gumshoe.enhancement.widescreen'
+PACKAGE = 'nesrecomp.widescreen'   # the engine's Widescreen mod, staged beside the program
 # Title: a pull opens the letter, a second one starts the game.
 START = [(200, 128, 120, 1), (206, 128, 120, 0), (600, 128, 100, 1), (604, 128, 100, 0)]
 # Two shots in the first stage: Stevenson (a hit, he jumps) and the sky (a miss).
@@ -140,6 +140,7 @@ class Probe:
         disabled = self.out / 'mods_disabled'
         shutil.rmtree(disabled, ignore_errors=True)
         shutil.copytree(ROOT / 'mods' / 'preloaded', disabled)
+        shutil.copytree(Path(self.a.exe).parent / 'mods' / 'packages', disabled / 'packages', dirs_exist_ok=True)
         (disabled / 'state.toml').write_text(
             'format_version = 1\n\n[[package]]\nid = "%s"\nversion = "1.0.0"\n\n[[feature]]\npackage_id = "%s"\n'
             'id = "widescreen"\nenabled = false\n' % (PACKAGE, PACKAGE))
@@ -260,6 +261,7 @@ class Probe:
         root = self.out / 'mods_saved'
         shutil.rmtree(root, ignore_errors=True)
         shutil.copytree(ROOT / 'mods' / 'preloaded', root)
+        shutil.copytree(Path(self.a.exe).parent / 'mods' / 'packages', root / 'packages', dirs_exist_ok=True)
         (root / 'state.toml').write_text(
             'format_version = 1\n\n[[package]]\nid = "%s"\nversion = "1.0.0"\n\n[[feature]]\npackage_id = "%s"\n'
             'id = "widescreen"\nenabled = true\n\n[feature.values]\naspect = "21-9"\ncamera = "centered"\n'
